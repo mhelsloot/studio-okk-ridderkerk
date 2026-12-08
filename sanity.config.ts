@@ -12,6 +12,8 @@ import {resolve} from './presentation'
 import {GenerateFullSlugsAction} from './components/GenerateFullSlugsAction'
 import {TableInputWithRowControls} from './components/TableInputWithRowControls'
 import './components/studio-overrides.css'
+import {studioTheme} from './components/theme'
+import {StudioLayout} from './components/StudioLayout'
 
 export default defineConfig({
   name: 'default',
@@ -19,6 +21,13 @@ export default defineConfig({
 
   projectId: 'w9xl6m4j',
   dataset: 'production',
+
+  theme: studioTheme,
+  studio: {
+    components: {
+      layout: StudioLayout,
+    },
+  },
 
   plugins: [
     nlNLLocale(),
