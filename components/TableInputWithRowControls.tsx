@@ -1,5 +1,9 @@
-import {AddIcon, InsertAboveIcon, InsertBelowIcon, RemoveIcon} from '@sanity/icons'
-import {Box, Button, Card, Dialog, Flex, Inline, Text, TextInput, Tooltip} from '@sanity/ui'
+import {AddIcon} from '@sanity/icons/Add'
+import {InsertAboveIcon} from '@sanity/icons/InsertAbove'
+import {InsertBelowIcon} from '@sanity/icons/InsertBelow'
+import {RemoveIcon} from '@sanity/icons/Remove'
+import {Box, Button, Card, Dialog, Flex, Inline, Text, TextInput} from '@sanity/ui'
+import {Tooltip} from '@sanity/ui/tooltip'
 import {uuid} from '@sanity/uuid'
 import {type FormEvent, useState} from 'react'
 import {type ObjectInputProps, set, unset} from 'sanity'
@@ -96,11 +100,13 @@ export function TableInputWithRowControls(props: TableProps) {
     return setDialog({type: 'column', callback: () => removeColumn(index)})
   }
 
-  const updateCell = (e: FormEvent<HTMLInputElement>, rowIndex: number, cellIndex: number) => {
-    if (!value) return
-    const newValue = deepClone(value)
-    newValue.rows[rowIndex].cells[cellIndex] = (e.target as HTMLInputElement).value
-    return updateValue(newValue)
+  // Patch only the edited cell instead of replacing the whole table. Replacing the
+  // whole object on every keystroke makes the Portable Text editor treat the block
+  // as new, which closes the edit dialog the table lives in.
+  const cellPath = (rowKey: string, cellIndex: number) => ['rows', {_key: rowKey}, 'cells', cellIndex]
+
+  const updateCell = (e: FormEvent<HTMLInputElement>, rowKey: string, cellIndex: number) => {
+    onChange(set(e.currentTarget.value, cellPath(rowKey, cellIndex)))
   }
 
   return (
@@ -115,7 +121,7 @@ export function TableInputWithRowControls(props: TableProps) {
           <Card padding={4}>
             <Text>Weet je zeker dat je deze {dialog.type} wilt verwijderen?</Text>
             <Box marginTop={4}>
-              <Inline space={1} style={{textAlign: 'right'}}>
+              <Inline gap={1} style={{textAlign: 'right'}}>
                 <Button text="Annuleren" mode="ghost" onClick={() => setDialog(null)} />
                 <Button text="Verwijderen" tone="critical" onClick={() => dialog.callback()} />
               </Inline>
@@ -155,7 +161,7 @@ export function TableInputWithRowControls(props: TableProps) {
                       fontSize={1}
                       padding={3}
                       value={cell}
-                      onChange={(e) => updateCell(e, rowIndex, cellIndex)}
+                      onChange={(e) => updateCell(e, row._key, cellIndex)}
                     />
                   </td>
                 ))}
@@ -208,7 +214,7 @@ export function TableInputWithRowControls(props: TableProps) {
         </table>
         </>
       ) : (
-        <Inline space={1}>
+        <Inline gap={1}>
           <Button
             fontSize={1}
             padding={3}

@@ -1,4 +1,11 @@
-import {CogIcon, DocumentsIcon, DownloadIcon, EarthGlobeIcon, EditIcon, HomeIcon, MasterDetailIcon, ComposeIcon} from '@sanity/icons'
+import {CogIcon} from '@sanity/icons/Cog'
+import {DocumentsIcon} from '@sanity/icons/Documents'
+import {DownloadIcon} from '@sanity/icons/Download'
+import {EarthGlobeIcon} from '@sanity/icons/EarthGlobe'
+import {EditIcon} from '@sanity/icons/Edit'
+import {HomeIcon} from '@sanity/icons/Home'
+import {MasterDetailIcon} from '@sanity/icons/MasterDetail'
+import {ComposeIcon} from '@sanity/icons/Compose'
 import type {StructureResolver} from 'sanity/structure'
 import {SiteMapPane} from './components/SiteMapPane'
 

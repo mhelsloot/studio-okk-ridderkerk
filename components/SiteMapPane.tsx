@@ -104,7 +104,7 @@ function SiteMapNode({item, level = 1}: {item: SiteMapItem; level?: number}) {
   const pageId = item.page?._id
 
   return (
-    <Stack space={2}>
+    <Stack gap={2}>
       <Card border radius={2} padding={3}>
         <Flex align="flex-start" gap={2}>
           <Button
@@ -117,7 +117,7 @@ function SiteMapNode({item, level = 1}: {item: SiteMapItem; level?: number}) {
             text={hasChildren ? (isOpen ? '-' : '+') : ''}
           />
           <Box flex={1}>
-            <Stack space={2}>
+            <Stack gap={2}>
               <Box style={{lineHeight: '20px'}}>
                 {pageId ? (
                   <IntentLink
@@ -156,7 +156,7 @@ function SiteMapNode({item, level = 1}: {item: SiteMapItem; level?: number}) {
 
       {hasChildren && isOpen ? (
         <Box marginLeft={4}>
-          <Stack space={2}>
+          <Stack gap={2}>
             {children.map((child) => (
               <SiteMapNode item={child} key={child._key} level={level + 1} />
             ))}
@@ -207,7 +207,7 @@ export function SiteMapPane() {
 
   return (
     <Card height="fill" overflow="auto" padding={4}>
-      <Stack space={4}>
+      <Stack gap={4}>
         <Flex align="center" gap={3} justify="space-between">
           <Box>
           </Box>
@@ -231,7 +231,7 @@ export function SiteMapPane() {
 
         {!isLoading && !error && items.length === 0 ? (
           <Card border padding={3} radius={2}>
-            <Stack space={3}>
+            <Stack gap={3}>
               <Text muted size={1}>
                 Er staat nog geen website structuur klaar.
               </Text>
@@ -245,7 +245,7 @@ export function SiteMapPane() {
         ) : null}
 
         {items.length > 0 ? (
-          <Stack space={2}>
+          <Stack gap={2}>
             {items.map((item) => (
               <SiteMapNode item={item} key={item._key} />
             ))}
@@ -253,7 +253,7 @@ export function SiteMapPane() {
         ) : null}
 
         {unusedPages.length > 0 ? (
-          <Stack space={2}>
+          <Stack gap={2}>
             <Box paddingTop={3}>
               <Text muted size={1} weight="semibold">
                 Nog niet in structuur
@@ -263,7 +263,7 @@ export function SiteMapPane() {
               <Card border key={page._id} padding={3} radius={2}>
                 <Flex align="flex-start" gap={3}>
                   <Box flex={1}>
-                    <Stack space={2}>
+                    <Stack gap={2}>
                       <Box style={{lineHeight: '20px'}}>
                         <IntentLink
                           intent="edit"

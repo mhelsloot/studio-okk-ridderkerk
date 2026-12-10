@@ -1,4 +1,4 @@
-import {useToast} from '@sanity/ui'
+import {useToast} from '@sanity/ui/toast'
 import {useCallback, useState} from 'react'
 import type {DocumentActionProps} from 'sanity'
 import {useClient} from 'sanity'
